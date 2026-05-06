@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "380203596451",
+    "project_id": "cashewai-greensynapse",
+    "storage_bucket": "cashewai-greensynapse.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:380203596451:android:1987db6c6ab36993069d16",
+        "android_client_info": {
+          "package_name": "com.cashewai.cashew_ai"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAj_uRnOT_PCmaUMvfStzoLuHxTaXW5Gf0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

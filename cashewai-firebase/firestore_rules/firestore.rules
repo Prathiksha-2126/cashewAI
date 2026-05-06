@@ -1,0 +1,49 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ── Farmer profiles ───────────────────────────────────────────
+    // A farmer can only read/write their own profile
+    match /farmers/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // ── Scan history ──────────────────────────────────────────────
+    // Each farmer's scan results — only they can read/write
+    match /scans/{scanId} {
+      allow read, write: if request.auth != null
+        && request.auth.uid == resource.data.userId;
+      allow create: if request.auth != null
+        && request.auth.uid == request.resource.data.userId;
+    }
+
+    // ── Pest alerts ───────────────────────────────────────────────
+    // Read-only for all authenticated users (community data)
+    match /pest_alerts/{alertId} {
+      allow read: if request.auth != null;
+      allow write: if false; // Only written by backend/Cloud Functions
+    }
+
+    // ── Community forum posts ─────────────────────────────────────
+    match /forum_posts/{postId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null
+        && request.auth.uid == request.resource.data.authorId;
+      allow update, delete: if request.auth != null
+        && request.auth.uid == resource.data.authorId;
+    }
+
+    // ── Yield data ────────────────────────────────────────────────
+    match /yields/{yieldId} {
+      allow read, write: if request.auth != null
+        && request.auth.uid == resource.data.userId;
+    }
+
+    // ── App config (read-only for all authenticated users) ─────────
+    match /app_config/{doc} {
+      allow read: if request.auth != null;
+      allow write: if false;
+    }
+  }
+}

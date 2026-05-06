@@ -1,0 +1,2 @@
+# Exclude privacy folder from all git operations
+privacy/

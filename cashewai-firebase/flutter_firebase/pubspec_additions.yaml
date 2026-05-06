@@ -1,0 +1,72 @@
+# ================================================================
+# ADD THESE to your existing pubspec.yaml under dependencies:
+# ================================================================
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # ── Firebase core (required first) ──────────────────────────
+  firebase_core: ^3.3.0
+
+  # ── Authentication (phone OTP login) ────────────────────────
+  firebase_auth: ^5.1.4
+
+  # ── Firestore (farmer profiles, scan history, forum) ────────
+  cloud_firestore: ^5.2.1
+
+  # ── Storage (crop image uploads) ────────────────────────────
+  firebase_storage: ^12.1.3
+
+  # ── HTTP (calling your FastAPI backend) ─────────────────────
+  http: ^1.2.0
+
+  # ── Local storage (cache last scan result for offline) ──────
+  shared_preferences: ^2.2.2
+
+  # ── Image picker (camera + gallery) ─────────────────────────
+  image_picker: ^1.1.2
+
+  # ── Voice input ──────────────────────────────────────────────
+  speech_to_text: ^6.6.0
+
+  # ── Text-to-speech (read AI responses aloud in Konkani) ─────
+  flutter_tts: ^4.0.2
+
+  # ── Location (for pest alerts by GPS) ───────────────────────
+  geolocator: ^12.0.0
+
+  # ── Google Maps (pest alert map) ────────────────────────────
+  google_maps_flutter: ^2.7.0
+
+
+# ================================================================
+# ANDROID SETUP (android/app/build.gradle)
+# Make sure minSdkVersion is at least 21:
+# ================================================================
+#
+#   android {
+#     defaultConfig {
+#       minSdkVersion 21        ← change from 16 to 21
+#       targetSdkVersion 34
+#     }
+#   }
+
+
+# ================================================================
+# ANDROID PERMISSIONS (android/app/src/main/AndroidManifest.xml)
+# Add these inside <manifest> tag:
+# ================================================================
+#
+#   <uses-permission android:name="android.permission.INTERNET"/>
+#   <uses-permission android:name="android.permission.CAMERA"/>
+#   <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+#   <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+#   <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+#   <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+
+
+# ================================================================
+# AFTER ADDING DEPENDENCIES:
+# Run: flutter pub get
+# ================================================================
